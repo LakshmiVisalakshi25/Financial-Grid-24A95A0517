@@ -1,0 +1,101 @@
+.app {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.grid-container {
+  height: 600px;
+  border: 1px solid #ccc;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+.grid-window {
+  width: 100%;
+}
+
+.header-row {
+  display: grid;
+  grid-template-columns: 100px 180px 250px 150px 150px;
+
+  padding: 10px;
+
+  font-weight: bold;
+
+  position: sticky;
+  top: 0;
+
+  background: #222;
+  color: white;
+
+  z-index: 10;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 100px 180px 250px 150px 150px;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.debug-panel {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+
+  background: #111;
+  color: white;
+
+  padding: 12px;
+  border-radius: 8px;
+
+  z-index: 1000;
+
+  min-width: 200px;
+}
+
+.debug-panel div {
+  margin: 6px 0;
+}
+
+.row[data-selected="true"] {
+  background: #2d6cdf;
+  color: white;
+}
+
+/* Column Pinning */
+.pinned-column {
+  position: sticky;
+  left: 0;
+  background: white;
+  z-index: 20;
+}
+
+.header-row .pinned-column {
+  background: #222;
+}
+
+.row[data-selected="true"] .pinned-column {
+  background: #2d6cdf;
+}
+
+/* Date is the 2nd column (index 2 in grid = nth-child(2)) */
+.header-row span:nth-child(2).pinned-column,
+.row span:nth-child(2).pinned-column {
+  left: 100px;
+}
+
+/* Pin buttons styling */
+.header-row button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 4px;
+  font-size: 12px;
+  opacity: 0.7;
+  vertical-align: middle;
+}
+
+.header-row button:hover {
+  opacity: 1;
+}
